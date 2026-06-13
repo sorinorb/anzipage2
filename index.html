@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 SPEED READING AERO BLUE - 500 Kata Baru (1001-1500)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1f3d 0%, #1565c0 40%, #00bcd4 100%);
+            background-attachment: fixed;
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Aero glass orbs floating in background */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(0,188,212,0.1));
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb1 { width: 220px; height: 220px; top: -60px; left: -60px; }
+        .orb2 { width: 160px; height: 160px; bottom: 10%; right: -40px; }
+        .orb3 { width: 120px; height: 120px; top: 40%; right: 5%; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 30, 80, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3.5em;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 150, 255, 0.8), 0 1px 0 rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.5em;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(0, 150, 255, 0.45), rgba(0, 220, 255, 0.25));
+            padding: 15px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .rule-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(180, 230, 255, 0.6));
+            color: #0a3d62;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 8px 25px rgba(0, 60, 120, 0.25), inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .stats {
+            text-align: center;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: #fff;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 25px rgba(0, 90, 200, 0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.25);
+            height: 12px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #00e5ff, #2979ff, #00e5ff);
+            background-size: 200% 100%;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 200, 255, 0.8);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .rhyme-card {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 35px rgba(0, 30, 80, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(14px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .rhyme-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 45px rgba(0, 180, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+            border-color: rgba(0, 220, 255, 0.6);
+        }
+
+        .rhyme-title {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.4em;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 6px 18px rgba(0, 120, 255, 0.45);
+        }
+
+        .rhyme-sound {
+            font-size: 1.5em;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: bold;
+            background: rgba(0, 60, 120, 0.35);
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            border-left: 5px solid #00e5ff;
+            backdrop-filter: blur(6px);
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .word-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .word-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .word-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00c6ff, #0072ff);
+            border-radius: 10px;
+        }
+
+        .word-item {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 12px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            border: 1px solid rgba(0, 120, 220, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            flex: 0 0 auto;
+            box-shadow: 0 2px 8px rgba(0, 60, 120, 0.12);
+        }
+
+        .word-item:hover {
+            background: linear-gradient(135deg, #00e5ff, #2979ff);
+            color: #fff;
+            transform: scale(1.07);
+            border-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 180, 255, 0.5);
+        }
+
+        .word-item:hover .number,
+        .word-item:hover .word,
+        .word-item:hover .pronoun {
+            color: #fff;
+        }
+
+        .word-item:hover .meaning {
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+
+        .word-item .number {
+            color: #0072ff;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 4px;
+        }
+
+        .word-item .word {
+            font-weight: bold;
+            color: #0a3d62;
+        }
+
+        .word-item .pronoun {
+            color: #5a7da0;
+            font-size: 0.85em;
+            margin-left: 5px;
+            font-style: italic;
+        }
+
+        .word-item .meaning {
+            color: #0072ff;
+            font-size: 0.8em;
+            margin-left: 5px;
+            background: #e0f7ff;
+            padding: 2px 5px;
+            border-radius: 12px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(0, 100, 220, 0.45), rgba(0, 220, 255, 0.25));
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.3em;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 90, 200, 0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #fff;
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.12);
+            padding: 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .container { padding: 15px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="container">
+    <h1>💎 SPEED READING AERO BLUE</h1>
+    <div class="subtitle">500 Kata Baru • 1001-1500 • 20 Kelompok Irama Tambahan</div>
+
+    <div class="rule-box">
+        🌊 LANJUTAN KOLEKSI • TOTAL 1500 KATA • LATIHAN TANPA HENTI
+    </div>
+
+    <div class="stats">
+        📊 Bagian 3 • Kata Baru 1001 - 1500
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="grid">
+        <!-- Kelompok 21: Irama AI (kata sifat panjang) - 1001-1025 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 21</div>
+            <div class="rhyme-sound">/aɪ/ - I Panjang (Diphthong)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1001.</span> <span class="word">Hide</span> <span class="pronoun">/haɪd/</span> <span class="meaning">(menyembunyikan)</span></span>
+                <span class="word-item"><span class="number">1002.</span> <span class="word">Ride</span> <span class="pronoun">/raɪd/</span> <span class="meaning">(mengendarai)</span></span>
+                <span class="word-item"><span class="number">1003.</span> <span class="word">Side</span> <span class="pronoun">/saɪd/</span> <span class="meaning">(sisi)</span></span>
+                <span class="word-item"><span class="number">1004.</span> <span class="word">Tide</span> <span class="pronoun">/taɪd/</span> <span class="meaning">(arus laut)</span></span>
+                <span class="word-item"><span class="number">1005.</span> <span class="word">Wide</span> <span class="pronoun">/waɪd/</span> <span class="meaning">(lebar)</span></span>
+                <span class="word-item"><span class="number">1006.</span> <span class="word">Glide</span> <span class="pronoun">/ɡlaɪd/</span> <span class="meaning">(melayang)</span></span>
+                <span class="word-item"><span class="number">1007.</span> <span class="word">Stride</span> <span class="pronoun">/straɪd/</span> <span class="meaning">(melangkah lebar)</span></span>
+                <span class="word-item"><span class="number">1008.</span> <span class="word">Decide</span> <span class="pronoun">/dɪˈsaɪd/</span> <span class="meaning">(memutuskan)</span></span>
+                <span class="word-item"><span class="number">1009.</span> <span class="word">Provide</span> <span class="pronoun">/prəˈvaɪd/</span> <span class="meaning">(menyediakan)</span></span>
+                <span class="word-item"><span class="number">1010.</span> <span class="word">Beside</span> <span class="pronoun">/bɪˈsaɪd/</span> <span class="meaning">(di samping)</span></span>
+                <span class="word-item"><span class="number">1011.</span> <span class="word">Spice</span> <span class="pronoun">/spaɪs/</span> <span class="meaning">(rempah)</span></span>
+                <span class="word-item"><span class="number">1012.</span> <span class="word">Slice</span> <span class="pronoun">/slaɪs/</span> <span class="meaning">(potongan)</span></span>
+                <span class="word-item"><span class="number">1013.</span> <span class="word">Twice</span> <span class="pronoun">/twaɪs/</span> <span class="meaning">(dua kali)</span></span>
+                <span class="word-item"><span class="number">1014.</span> <span class="word">Device</span> <span class="pronoun">/dɪˈvaɪs/</span> <span class="meaning">(perangkat)</span></span>
+                <span class="word-item"><span class="number">1015.</span> <span class="word">Advice</span> <span class="pronoun">/ədˈvaɪs/</span> <span class="meaning">(nasihat)</span></span>
+                <span class="word-item"><span class="number">1016.</span> <span class="word">Climb</span> <span class="pronoun">/klaɪm/</span> <span class="meaning">(memanjat)</span></span>
+                <span class="word-item"><span class="number">1017.</span> <span class="word">Time</span> <span class="pronoun">/taɪm/</span> <span class="meaning">(waktu)</span></span>
+                <span class="word-item"><span class="number">1018.</span> <span class="word">Lime</span> <span class="pronoun">/laɪm/</span> <span class="meaning">(jeruk nipis)</span></span>
+                <span class="word-item"><span class="number">1019.</span> <span class="word">Crime</span> <span class="pronoun">/kraɪm/</span> <span class="meaning">(kejahatan)</span></span>
+                <span class="word-item"><span class="number">1020.</span> <span class="word">Mild</span> <span class="pronoun">/maɪld/</span> <span class="meaning">(lembut)</span></span>
+                <span class="word-item"><span class="number">1021.</span> <span class="word">Child</span> <span class="pronoun">/tʃaɪld/</span> <span class="meaning">(anak)</span></span>
+                <span class="word-item"><span class="number">1022.</span> <span class="word">Wild</span> <span class="pronoun">/waɪld/</span> <span class="meaning">(liar)</span></span>
+                <span class="word-item"><span class="number">1023.</span> <span class="word">Smile</span> <span class="pronoun">/smaɪl/</span> <span class="meaning">(senyum)</span></span>
+                <span class="word-item"><span class="number">1024.</span> <span class="word">While</span> <span class="pronoun">/waɪl/</span> <span class="meaning">(sementara)</span></span>
+                <span class="word-item"><span class="number">1025.</span> <span class="word">File</span> <span class="pronoun">/faɪl/</span> <span class="meaning">(berkas)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 22: Irama OW (Au... pendek) - 1026-1050 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 22</div>
+            <div class="rhyme-sound">/aʊ/ - OW (Au... pendek)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1026.</span> <span class="word">Down</span> <span class="pronoun">/daʊn/</span> <span class="meaning">(bawah)</span></span>
+                <span class="word-item"><span class="number">1027.</span> <span class="word">Town</span> <span class="pronoun">/taʊn/</span> <span class="meaning">(kota)</span></span>
+                <span class="word-item"><span class="number">1028.</span> <span class="word">Brown</span> <span class="pronoun">/braʊn/</span> <span class="meaning">(coklat)</span></span>
+                <span class="word-item"><span class="number">1029.</span> <span class="word">Crown</span> <span class="pronoun">/kraʊn/</span> <span class="meaning">(mahkota)</span></span>
+                <span class="word-item"><span class="number">1030.</span> <span class="word">Drown</span> <span class="pronoun">/draʊn/</span> <span class="meaning">(tenggelam)</span></span>
+                <span class="word-item"><span class="number">1031.</span> <span class="word">Frown</span> <span class="pronoun">/fraʊn/</span> <span class="meaning">(mengerutkan dahi)</span></span>
+                <span class="word-item"><span class="number">1032.</span> <span class="word">Gown</span> <span class="pronoun">/ɡaʊn/</span> <span class="meaning">(gaun)</span></span>
+                <span class="word-item"><span class="number">1033.</span> <span class="word">Clown</span> <span class="pronoun">/klaʊn/</span> <span class="meaning">(badut)</span></span>
+                <span class="word-item"><span class="number">1034.</span> <span class="word">Howl</span> <span class="pronoun">/haʊl/</span> <span class="meaning">(melolong)</span></span>
+                <span class="word-item"><span class="number">1035.</span> <span class="word">Growl</span> <span class="pronoun">/ɡraʊl/</span> <span class="meaning">(menggeram)</span></span>
+                <span class="word-item"><span class="number">1036.</span> <span class="word">Scowl</span> <span class="pronoun">/skaʊl/</span> <span class="meaning">(memandang sinis)</span></span>
+                <span class="word-item"><span class="number">1037.</span> <span class="word">Owl</span> <span class="pronoun">/aʊl/</span> <span class="meaning">(burung hantu)</span></span>
+                <span class="word-item"><span class="number">1038.</span> <span class="word">Towel</span> <span class="pronoun">/ˈtaʊəl/</span> <span class="meaning">(handuk)</span></span>
+                <span class="word-item"><span class="number">1039.</span> <span class="word">Vowel</span> <span class="pronoun">/ˈvaʊəl/</span> <span class="meaning">(huruf vokal)</span></span>
+                <span class="word-item"><span class="number">1040.</span> <span class="word">Plow</span> <span class="pronoun">/plaʊ/</span> <span class="meaning">(bajak)</span></span>
+                <span class="word-item"><span class="number">1041.</span> <span class="word">Now</span> <span class="pronoun">/naʊ/</span> <span class="meaning">(sekarang)</span></span>
+                <span class="word-item"><span class="number">1042.</span> <span class="word">How</span> <span class="pronoun">/haʊ/</span> <span class="meaning">(bagaimana)</span></span>
+                <span class="word-item"><span class="number">1043.</span> <span class="word">Cow</span> <span class="pronoun">/kaʊ/</span> <span class="meaning">(sapi)</span></span>
+                <span class="word-item"><span class="number">1044.</span> <span class="word">Brow</span> <span class="pronoun">/braʊ/</span> <span class="meaning">(alis)</span></span>
+                <span class="word-item"><span class="number">1045.</span> <span class="word">Wow</span> <span class="pronoun">/waʊ/</span> <span class="meaning">(wow)</span></span>
+                <span class="word-item"><span class="number">1046.</span> <span class="word">Crowd</span> <span class="pronoun">/kraʊd/</span> <span class="meaning">(kerumunan)</span></span>
+                <span class="word-item"><span class="number">1047.</span> <span class="word">Proud</span> <span class="pronoun">/praʊd/</span> <span class="meaning">(bangga)</span></span>
+                <span class="word-item"><span class="number">1048.</span> <span class="word">Round</span> <span class="pronoun">/raʊnd/</span> <span class="meaning">(bundar)</span></span>
+                <span class="word-item"><span class="number">1049.</span> <span class="word">Sound</span> <span class="pronoun">/saʊnd/</span> <span class="meaning">(suara)</span></span>
+                <span class="word-item"><span class="number">1050.</span> <span class="word">Ground</span> <span class="pronoun">/ɡraʊnd/</span> <span class="meaning">(tanah)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 23: Irama OY (Oi...) - 1051-1075 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 23</div>
+            <div class="rhyme-sound">/ɔɪ/ - OY (Oi...)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1051.</span> <span class="word">Coin</span> <span class="pronoun">/kɔɪn/</span> <span class="meaning">(koin)</span></span>
+                <span class="word-item"><span class="number">1052.</span> <span class="word">Join</span> <span class="pronoun">/dʒɔɪn/</span> <span class="meaning">(bergabung)</span></span>
+                <span class="word-item"><span class="number">1053.</span> <span class="word">Point</span> <span class="pronoun">/pɔɪnt/</span> <span class="meaning">(titik)</span></span>
+                <span class="word-item"><span class="number">1054.</span> <span class="word">Joint</span> <span class="pronoun">/dʒɔɪnt/</span> <span class="meaning">(sendi)</span></span>
+                <span class="word-item"><span class="number">1055.</span> <span class="word">Voice</span> <span class="pronoun">/vɔɪs/</span> <span class="meaning">(suara)</span></span>
+                <span class="word-item"><span class="number">1056.</span> <span class="word">Choice</span> <span class="pronoun">/tʃɔɪs/</span> <span class="meaning">(pilihan)</span></span>
+                <span class="word-item"><span class="number">1057.</span> <span class="word">Noise</span> <span class="pronoun">/nɔɪz/</span> <span class="meaning">(kebisingan)</span></span>
+                <span class="word-item"><span class="number">1058.</span> <span class="word">Avoid</span> <span class="pronoun">/əˈvɔɪd/</span> <span class="meaning">(menghindari)</span></span>
+                <span class="word-item"><span class="number">1059.</span> <span class="word">Annoy</span> <span class="pronoun">/əˈnɔɪ/</span> <span class="meaning">(mengganggu)</span></span>
+                <span class="word-item"><span class="number">1060.</span> <span class="word">Destroy</span> <span class="pronoun">/dɪˈstrɔɪ/</span> <span class="meaning">(menghancurkan)</span></span>
+                <span class="word-item"><span class="number">1061.</span> <span class="word">Enjoy</span> <span class="pronoun">/ɪnˈdʒɔɪ/</span> <span class="meaning">(menikmati)</span></span>
+                <span class="word-item"><span class="number">1062.</span> <span class="word">Royal</span> <span class="pronoun">/ˈrɔɪəl/</span> <span class="meaning">(kerajaan)</span></span>
+                <span class="word-item"><span class="number">1063.</span> <span class="word">Loyal</span> <span class="pronoun">/ˈlɔɪəl/</span> <span class="meaning">(setia)</span></span>
+                <span class="word-item"><span class="number">1064.</span> <span class="word">Oyster</span> <span class="pronoun">/ˈɔɪstər/</span> <span class="meaning">(tiram)</span></span>
+                <span class="word-item"><span class="number">1065.</span> <span class="word">Soil</span> <span class="pronoun">/sɔɪl/</span> <span class="meaning">(tanah)</span></span>
+                <span class="word-item"><span class="number">1066.</span> <span class="word">Boil</span> <span class="pronoun">/bɔɪl/</span> <span class="meaning">(mendidih)</span></span>
+                <span class="word-item"><span class="number">1067.</span> <span class="word">Coil</span> <span class="pronoun">/kɔɪl/</span> <span class="meaning">(gulungan)</span></span>
+                <span class="word-item"><span class="number">1068.</span> <span class="word">Foil</span> <span class="pronoun">/fɔɪl/</span> <span class="meaning">(kertas timah)</span></span>
+                <span class="word-item"><span class="number">1069.</span> <span class="word">Spoil</span> <span class="pronoun">/spɔɪl/</span> <span class="meaning">(merusak)</span></span>
+                <span class="word-item"><span class="number">1070.</span> <span class="word">Toil</span> <span class="pronoun">/tɔɪl/</span> <span class="meaning">(kerja keras)</span></span>
+                <span class="word-item"><span class="number">1071.</span> <span class="word">Moist</span> <span class="pronoun">/mɔɪst/</span> <span class="meaning">(lembap)</span></span>
+                <span class="word-item"><span class="number">1072.</span> <span class="word">Hoist</span> <span class="pronoun">/hɔɪst/</span> <span class="meaning">(mengangkat)</span></span>
+                <span class="word-item"><span class="number">1073.</span> <span class="word">Employ</span> <span class="pronoun">/ɪmˈplɔɪ/</span> <span class="meaning">(mempekerjakan)</span></span>
+                <span class="word-item"><span class="number">1074.</span> <span class="word">Convoy</span> <span class="pronoun">/ˈkɒnvɔɪ/</span> <span class="meaning">(konvoi)</span></span>
+                <span class="word-item"><span class="number">1075.</span> <span class="word">Cowboy</span> <span class="pronoun">/ˈkaʊbɔɪ/</span> <span class="meaning">(koboi)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 24: Irama I Pendek - 1076-1100 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 24</div>
+            <div class="rhyme-sound">/ɪ/ - I Pendek (Cepat)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1076.</span> <span class="word">Sit</span> <span class="pronoun">/sɪt/</span> <span class="meaning">(duduk)</span></span>
+                <span class="word-item"><span class="number">1077.</span> <span class="word">Hit</span> <span class="pronoun">/hɪt/</span> <span class="meaning">(memukul)</span></span>
+                <span class="word-item"><span class="number">1078.</span> <span class="word">Bit</span> <span class="pronoun">/bɪt/</span> <span class="meaning">(sedikit)</span></span>
+                <span class="word-item"><span class="number">1079.</span> <span class="word">Fit</span> <span class="pronoun">/fɪt/</span> <span class="meaning">(cocok)</span></span>
+                <span class="word-item"><span class="number">1080.</span> <span class="word">Kit</span> <span class="pronoun">/kɪt/</span> <span class="meaning">(perlengkapan)</span></span>
+                <span class="word-item"><span class="number">1081.</span> <span class="word">Lip</span> <span class="pronoun">/lɪp/</span> <span class="meaning">(bibir)</span></span>
+                <span class="word-item"><span class="number">1082.</span> <span class="word">Tip</span> <span class="pronoun">/tɪp/</span> <span class="meaning">(ujung)</span></span>
+                <span class="word-item"><span class="number">1083.</span> <span class="word">Ship</span> <span class="pronoun">/ʃɪp/</span> <span class="meaning">(kapal)</span></span>
+                <span class="word-item"><span class="number">1084.</span> <span class="word">Trip</span> <span class="pronoun">/trɪp/</span> <span class="meaning">(perjalanan)</span></span>
+                <span class="word-item"><span class="number">1085.</span> <span class="word">Grip</span> <span class="pronoun">/ɡrɪp/</span> <span class="meaning">(genggaman)</span></span>
+                <span class="word-item"><span class="number">1086.</span> <span class="word">Pin</span> <span class="pronoun">/pɪn/</span> <span class="meaning">(peniti)</span></span>
+                <span class="word-item"><span class="number">1087.</span> <span class="word">Win</span> <span class="pronoun">/wɪn/</span> <span class="meaning">(menang)</span></span>
+                <span class="word-item"><span class="number">1088.</span> <span class="word">Skin</span> <span class="pronoun">/skɪn/</span> <span class="meaning">(kulit)</span></span>
+                <span class="word-item"><span class="number">1089.</span> <span class="word">Thin</span> <span class="pronoun">/θɪn/</span> <span class="meaning">(kurus)</span></span>
+                <span class="word-item"><span class="number">1090.</span> <span class="word">Spin</span> <span class="pronoun">/spɪn/</span> <span class="meaning">(berputar)</span></span>
+                <span class="word-item"><span class="number">1091.</span> <span class="word">Big</span> <span class="pronoun">/bɪɡ/</span> <span class="meaning">(besar)</span></span>
+                <span class="word-item"><span class="number">1092.</span> <span class="word">Dig</span> <span class="pronoun">/dɪɡ/</span> <span class="meaning">(menggali)</span></span>
+                <span class="word-item"><span class="number">1093.</span> <span class="word">Pig</span> <span class="pronoun">/pɪɡ/</span> <span class="meaning">(babi)</span></span>
+                <span class="word-item"><span class="number">1094.</span> <span class="word">Wig</span> <span class="pronoun">/wɪɡ/</span> <span class="meaning">(rambut palsu)</span></span>
+                <span class="word-item"><span class="number">1095.</span> <span class="word">Twig</span> <span class="pronoun">/twɪɡ/</span> <span class="meaning">(ranting)</span></span>
+                <span class="word-item"><span class="number">1096.</span> <span class="word">King</span> <span class="pronoun">/kɪŋ/</span> <span class="meaning">(raja)</span></span>
+                <span class="word-item"><span class="number">1097.</span> <span class="word">Ring</span> <span class="pronoun">/rɪŋ/</span> <span class="meaning">(cincin)</span></span>
+                <span class="word-item"><span class="number">1098.</span> <span class="word">Sing</span> <span class="pronoun">/sɪŋ/</span> <span class="meaning">(menyanyi)</span></span>
+                <span class="word-item"><span class="number">1099.</span> <span class="word">Wing</span> <span class="pronoun">/wɪŋ/</span> <span class="meaning">(sayap)</span></span>
+                <span class="word-item"><span class="number">1100.</span> <span class="word">Spring</span> <span class="pronoun">/sprɪŋ/</span> <span class="meaning">(mata air/musim semi)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 25: Irama O Pendek - 1101-1125 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 25</div>
+            <div class="rhyme-sound">/ɒ/ - O Pendek (Bulat)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1101.</span> <span class="word">Pot</span> <span class="pronoun">/pɒt/</span> <span class="meaning">(panci)</span></span>
+                <span class="word-item"><span class="number">1102.</span> <span class="word">Hot</span> <span class="pronoun">/hɒt/</span> <span class="meaning">(panas)</span></span>
+                <span class="word-item"><span class="number">1103.</span> <span class="word">Lot</span> <span class="pronoun">/lɒt/</span> <span class="meaning">(banyak)</span></span>
+                <span class="word-item"><span class="number">1104.</span> <span class="word">Dot</span> <span class="pronoun">/dɒt/</span> <span class="meaning">(titik)</span></span>
+                <span class="word-item"><span class="number">1105.</span> <span class="word">Knot</span> <span class="pronoun">/nɒt/</span> <span class="meaning">(simpul)</span></span>
+                <span class="word-item"><span class="number">1106.</span> <span class="word">Spot</span> <span class="pronoun">/spɒt/</span> <span class="meaning">(bintik)</span></span>
+                <span class="word-item"><span class="number">1107.</span> <span class="word">Block</span> <span class="pronoun">/blɒk/</span> <span class="meaning">(blok)</span></span>
+                <span class="word-item"><span class="number">1108.</span> <span class="word">Clock</span> <span class="pronoun">/klɒk/</span> <span class="meaning">(jam)</span></span>
+                <span class="word-item"><span class="number">1109.</span> <span class="word">Rock</span> <span class="pronoun">/rɒk/</span> <span class="meaning">(batu)</span></span>
+                <span class="word-item"><span class="number">1110.</span> <span class="word">Shock</span> <span class="pronoun">/ʃɒk/</span> <span class="meaning">(kejutan)</span></span>
+                <span class="word-item"><span class="number">1111.</span> <span class="word">Stock</span> <span class="pronoun">/stɒk/</span> <span class="meaning">(persediaan)</span></span>
+                <span class="word-item"><span class="number">1112.</span> <span class="word">Box</span> <span class="pronoun">/bɒks/</span> <span class="meaning">(kotak)</span></span>
+                <span class="word-item"><span class="number">1113.</span> <span class="word">Fox</span> <span class="pronoun">/fɒks/</span> <span class="meaning">(rubah)</span></span>
+                <span class="word-item"><span class="number">1114.</span> <span class="word">Lock</span> <span class="pronoun">/lɒk/</span> <span class="meaning">(kunci)</span></span>
+                <span class="word-item"><span class="number">1115.</span> <span class="word">Sock</span> <span class="pronoun">/sɒk/</span> <span class="meaning">(kaus kaki)</span></span>
+                <span class="word-item"><span class="number">1116.</span> <span class="word">Cross</span> <span class="pronoun">/krɒs/</span> <span class="meaning">(salib/menyeberang)</span></span>
+                <span class="word-item"><span class="number">1117.</span> <span class="word">Boss</span> <span class="pronoun">/bɒs/</span> <span class="meaning">(atasan)</span></span>
+                <span class="word-item"><span class="number">1118.</span> <span class="word">Loss</span> <span class="pronoun">/lɒs/</span> <span class="meaning">(kerugian)</span></span>
+                <span class="word-item"><span class="number">1119.</span> <span class="word">Toss</span> <span class="pronoun">/tɒs/</span> <span class="meaning">(melempar)</span></span>
+                <span class="word-item"><span class="number">1120.</span> <span class="word">Cost</span> <span class="pronoun">/kɒst/</span> <span class="meaning">(biaya)</span></span>
+                <span class="word-item"><span class="number">1121.</span> <span class="word">Frost</span> <span class="pronoun">/frɒst/</span> <span class="meaning">(es beku)</span></span>
+                <span class="word-item"><span class="number">1122.</span> <span class="word">Lost</span> <span class="pronoun">/lɒst/</span> <span class="meaning">(hilang)</span></span>
+                <span class="word-item"><span class="number">1123.</span> <span class="word">Soft</span> <span class="pronoun">/sɒft/</span> <span class="meaning">(lembut)</span></span>
+                <span class="word-item"><span class="number">1124.</span> <span class="word">Often</span> <span class="pronoun">/ˈɒfn/</span> <span class="meaning">(sering)</span></span>
+                <span class="word-item"><span class="number">1125.</span> <span class="word">Modern</span> <span class="pronoun">/ˈmɒdn/</span> <span class="meaning">(modern)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 26: Imbuhan -TION/-SION - 1126-1150 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 26</div>
+            <div class="rhyme-sound">/ʃən/ - Akhiran -TION/-SION</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1126.</span> <span class="word">Nation</span> <span class="pronoun">/ˈneɪʃn/</span> <span class="meaning">(bangsa)</span></span>
+                <span class="word-item"><span class="number">1127.</span> <span class="word">Station</span> <span class="pronoun">/ˈsteɪʃn/</span> <span class="meaning">(stasiun)</span></span>
+                <span class="word-item"><span class="number">1128.</span> <span class="word">Education</span> <span class="pronoun">/ˌedʒuˈkeɪʃn/</span> <span class="meaning">(pendidikan)</span></span>
+                <span class="word-item"><span class="number">1129.</span> <span class="word">Vacation</span> <span class="pronoun">/veɪˈkeɪʃn/</span> <span class="meaning">(liburan)</span></span>
+                <span class="word-item"><span class="number">1130.</span> <span class="word">Information</span> <span class="pronoun">/ˌɪnfəˈmeɪʃn/</span> <span class="meaning">(informasi)</span></span>
+                <span class="word-item"><span class="number">1131.</span> <span class="word">Action</span> <span class="pronoun">/ˈækʃn/</span> <span class="meaning">(tindakan)</span></span>
+                <span class="word-item"><span class="number">1132.</span> <span class="word">Function</span> <span class="pronoun">/ˈfʌŋkʃn/</span> <span class="meaning">(fungsi)</span></span>
+                <span class="word-item"><span class="number">1133.</span> <span class="word">Question</span> <span class="pronoun">/ˈkwestʃən/</span> <span class="meaning">(pertanyaan)</span></span>
+                <span class="word-item"><span class="number">1134.</span> <span class="word">Position</span> <span class="pronoun">/pəˈzɪʃn/</span> <span class="meaning">(posisi)</span></span>
+                <span class="word-item"><span class="number">1135.</span> <span class="word">Decision</span> <span class="pronoun">/dɪˈsɪʒn/</span> <span class="meaning">(keputusan)</span></span>
+                <span class="word-item"><span class="number">1136.</span> <span class="word">Television</span> <span class="pronoun">/ˈtelɪvɪʒn/</span> <span class="meaning">(televisi)</span></span>
+                <span class="word-item"><span class="number">1137.</span> <span class="word">Vision</span> <span class="pronoun">/ˈvɪʒn/</span> <span class="meaning">(visi)</span></span>
+                <span class="word-item"><span class="number">1138.</span> <span class="word">Mission</span> <span class="pronoun">/ˈmɪʃn/</span> <span class="meaning">(misi)</span></span>
+                <span class="word-item"><span class="number">1139.</span> <span class="word">Session</span> <span class="pronoun">/ˈseʃn/</span> <span class="meaning">(sesi)</span></span>
+                <span class="word-item"><span class="number">1140.</span> <span class="word">Passion</span> <span class="pronoun">/ˈpæʃn/</span> <span class="meaning">(semangat)</span></span>
+                <span class="word-item"><span class="number">1141.</span> <span class="word">Mention</span> <span class="pronoun">/ˈmenʃn/</span> <span class="meaning">(menyebutkan)</span></span>
+                <span class="word-item"><span class="number">1142.</span> <span class="word">Attention</span> <span class="pronoun">/əˈtenʃn/</span> <span class="meaning">(perhatian)</span></span>
+                <span class="word-item"><span class="number">1143.</span> <span class="word">Solution</span> <span class="pronoun">/səˈluːʃn/</span> <span class="meaning">(solusi)</span></span>
+                <span class="word-item"><span class="number">1144.</span> <span class="word">Pollution</span> <span class="pronoun">/pəˈluːʃn/</span> <span class="meaning">(pencemaran)</span></span>
+                <span class="word-item"><span class="number">1145.</span> <span class="word">Revolution</span> <span class="pronoun">/ˌrevəˈluːʃn/</span> <span class="meaning">(revolusi)</span></span>
+                <span class="word-item"><span class="number">1146.</span> <span class="word">Direction</span> <span class="pronoun">/dɪˈrekʃn/</span> <span class="meaning">(arah)</span></span>
+                <span class="word-item"><span class="number">1147.</span> <span class="word">Selection</span> <span class="pronoun">/sɪˈlekʃn/</span> <span class="meaning">(pilihan)</span></span>
+                <span class="word-item"><span class="number">1148.</span> <span class="word">Connection</span> <span class="pronoun">/kəˈnekʃn/</span> <span class="meaning">(koneksi)</span></span>
+                <span class="word-item"><span class="number">1149.</span> <span class="word">Population</span> <span class="pronoun">/ˌpɒpjuˈleɪʃn/</span> <span class="meaning">(populasi)</span></span>
+                <span class="word-item"><span class="number">1150.</span> <span class="word">Celebration</span> <span class="pronoun">/ˌselɪˈbreɪʃn/</span> <span class="meaning">(perayaan)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 27: Irama EW (U panjang berbibir) - 1151-1175 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 27</div>
+            <div class="rhyme-sound">/juː/ - EW (Yu...)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1151.</span> <span class="word">New</span> <span class="pronoun">/njuː/</span> <span class="meaning">(baru)</span></span>
+                <span class="word-item"><span class="number">1152.</span> <span class="word">Few</span> <span class="pronoun">/fjuː/</span> <span class="meaning">(sedikit)</span></span>
+                <span class="word-item"><span class="number">1153.</span> <span class="word">Crew</span> <span class="pronoun">/kruː/</span> <span class="meaning">(awak)</span></span>
+                <span class="word-item"><span class="number">1154.</span> <span class="word">View</span> <span class="pronoun">/vjuː/</span> <span class="meaning">(pemandangan)</span></span>
+                <span class="word-item"><span class="number">1155.</span> <span class="word">Knew</span> <span class="pronoun">/njuː/</span> <span class="meaning">(tahu - lampau)</span></span>
+                <span class="word-item"><span class="number">1156.</span> <span class="word">Grew</span> <span class="pronoun">/ɡruː/</span> <span class="meaning">(tumbuh - lampau)</span></span>
+                <span class="word-item"><span class="number">1157.</span> <span class="word">Blew</span> <span class="pronoun">/bluː/</span> <span class="meaning">(meniup - lampau)</span></span>
+                <span class="word-item"><span class="number">1158.</span> <span class="word">Threw</span> <span class="pronoun">/θruː/</span> <span class="meaning">(melempar - lampau)</span></span>
+                <span class="word-item"><span class="number">1159.</span> <span class="word">Flew</span> <span class="pronoun">/fluː/</span> <span class="meaning">(terbang - lampau)</span></span>
+                <span class="word-item"><span class="number">1160.</span> <span class="word">Chew</span> <span class="pronoun">/tʃuː/</span> <span class="meaning">(mengunyah)</span></span>
+                <span class="word-item"><span class="number">1161.</span> <span class="word">Stew</span> <span class="pronoun">/stjuː/</span> <span class="meaning">(rebusan)</span></span>
+                <span class="word-item"><span class="number">1162.</span> <span class="word">Screw</span> <span class="pronoun">/skruː/</span> <span class="meaning">(sekrup)</span></span>
+                <span class="word-item"><span class="number">1163.</span> <span class="word">Newspaper</span> <span class="pronoun">/ˈnjuːzpeɪpər/</span> <span class="meaning">(koran)</span></span>
+                <span class="word-item"><span class="number">1164.</span> <span class="word">Review</span> <span class="pronoun">/rɪˈvjuː/</span> <span class="meaning">(tinjauan)</span></span>
+                <span class="word-item"><span class="number">1165.</span> <span class="word">Renew</span> <span class="pronoun">/rɪˈnjuː/</span> <span class="meaning">(memperbarui)</span></span>
+                <span class="word-item"><span class="number">1166.</span> <span class="word">Avenue</span> <span class="pronoun">/ˈævənjuː/</span> <span class="meaning">(jalan raya)</span></span>
+                <span class="word-item"><span class="number">1167.</span> <span class="word">Continue</span> <span class="pronoun">/kənˈtɪnjuː/</span> <span class="meaning">(melanjutkan)</span></span>
+                <span class="word-item"><span class="number">1168.</span> <span class="word">Value</span> <span class="pronoun">/ˈvæljuː/</span> <span class="meaning">(nilai)</span></span>
+                <span class="word-item"><span class="number">1169.</span> <span class="word">Issue</span> <span class="pronoun">/ˈɪʃuː/</span> <span class="meaning">(masalah)</span></span>
+                <span class="word-item"><span class="number">1170.</span> <span class="word">Rescue</span> <span class="pronoun">/ˈreskjuː/</span> <span class="meaning">(penyelamatan)</span></span>
+                <span class="word-item"><span class="number">1171.</span> <span class="word">Statue</span> <span class="pronoun">/ˈstætʃuː/</span> <span class="meaning">(patung)</span></span>
+                <span class="word-item"><span class="number">1172.</span> <span class="word">Pursue</span> <span class="pronoun">/pəˈsjuː/</span> <span class="meaning">(mengejar)</span></span>
+                <span class="word-item"><span class="number">1173.</span> <span class="word">Argue</span> <span class="pronoun">/ˈɑːɡjuː/</span> <span class="meaning">(berdebat)</span></span>
+                <span class="word-item"><span class="number">1174.</span> <span class="word">Curfew</span> <span class="pronoun">/ˈkɜːfjuː/</span> <span class="meaning">(jam malam)</span></span>
+                <span class="word-item"><span class="number">1175.</span> <span class="word">Nephew</span> <span class="pronoun">/ˈnefjuː/</span> <span class="meaning">(keponakan laki-laki)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 28: Irama Akhiran -ABLE/-IBLE - 1176-1200 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 28</div>
+            <div class="rhyme-sound">/əbl/ - Akhiran -ABLE/-IBLE</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1176.</span> <span class="word">Table</span> <span class="pronoun">/ˈteɪbl/</span> <span class="meaning">(meja)</span></span>
+                <span class="word-item"><span class="number">1177.</span> <span class="word">Able</span> <span class="pronoun">/ˈeɪbl/</span> <span class="meaning">(mampu)</span></span>
+                <span class="word-item"><span class="number">1178.</span> <span class="word">Cable</span> <span class="pronoun">/ˈkeɪbl/</span> <span class="meaning">(kabel)</span></span>
+                <span class="word-item"><span class="number">1179.</span> <span class="word">Capable</span> <span class="pronoun">/ˈkeɪpəbl/</span> <span class="meaning">(mampu)</span></span>
+                <span class="word-item"><span class="number">1180.</span> <span class="word">Comfortable</span> <span class="pronoun">/ˈkʌmftəbl/</span> <span class="meaning">(nyaman)</span></span>
+                <span class="word-item"><span class="number">1181.</span> <span class="word">Available</span> <span class="pronoun">/əˈveɪləbl/</span> <span class="meaning">(tersedia)</span></span>
+                <span class="word-item"><span class="number">1182.</span> <span class="word">Possible</span> <span class="pronoun">/ˈpɒsəbl/</span> <span class="meaning">(memungkinkan)</span></span>
+                <span class="word-item"><span class="number">1183.</span> <span class="word">Visible</span> <span class="pronoun">/ˈvɪzəbl/</span> <span class="meaning">(terlihat)</span></span>
+                <span class="word-item"><span class="number">1184.</span> <span class="word">Terrible</span> <span class="pronoun">/ˈterəbl/</span> <span class="meaning">(mengerikan)</span></span>
+                <span class="word-item"><span class="number">1185.</span> <span class="word">Horrible</span> <span class="pronoun">/ˈhɒrəbl/</span> <span class="meaning">(mengerikan)</span></span>
+                <span class="word-item"><span class="number">1186.</span> <span class="word">Reasonable</span> <span class="pronoun">/ˈriːznəbl/</span> <span class="meaning">(masuk akal)</span></span>
+                <span class="word-item"><span class="number">1187.</span> <span class="word">Responsible</span> <span class="pronoun">/rɪˈspɒnsəbl/</span> <span class="meaning">(bertanggung jawab)</span></span>
+                <span class="word-item"><span class="number">1188.</span> <span class="word">Incredible</span> <span class="pronoun">/ɪnˈkredəbl/</span> <span class="meaning">(luar biasa)</span></span>
+                <span class="word-item"><span class="number">1189.</span> <span class="word">Flexible</span> <span class="pronoun">/ˈfleksəbl/</span> <span class="meaning">(fleksibel)</span></span>
+                <span class="word-item"><span class="number">1190.</span> <span class="word">Suitable</span> <span class="pronoun">/ˈsuːtəbl/</span> <span class="meaning">(sesuai)</span></span>
+                <span class="word-item"><span class="number">1191.</span> <span class="word">Valuable</span> <span class="pronoun">/ˈvæljuəbl/</span> <span class="meaning">(berharga)</span></span>
+                <span class="word-item"><span class="number">1192.</span> <span class="word">Vegetable</span> <span class="pronoun">/ˈvedʒtəbl/</span> <span class="meaning">(sayuran)</span></span>
+                <span class="word-item"><span class="number">1193.</span> <span class="word">Adorable</span> <span class="pronoun">/əˈdɔːrəbl/</span> <span class="meaning">(menggemaskan)</span></span>
+                <span class="word-item"><span class="number">1194.</span> <span class="word">Enable</span> <span class="pronoun">/ɪˈneɪbl/</span> <span class="meaning">(memungkinkan)</span></span>
+                <span class="word-item"><span class="number">1195.</span> <span class="word">Stable</span> <span class="pronoun">/ˈsteɪbl/</span> <span class="meaning">(stabil)</span></span>
+                <span class="word-item"><span class="number">1196.</span> <span class="word">Double</span> <span class="pronoun">/ˈdʌbl/</span> <span class="meaning">(ganda)</span></span>
+                <span class="word-item"><span class="number">1197.</span> <span class="word">Trouble</span> <span class="pronoun">/ˈtrʌbl/</span> <span class="meaning">(masalah)</span></span>
+                <span class="word-item"><span class="number">1198.</span> <span class="word">Disable</span> <span class="pronoun">/dɪsˈeɪbl/</span> <span class="meaning">(menonaktifkan)</span></span>
+                <span class="word-item"><span class="number">1199.</span> <span class="word">Notable</span> <span class="pronoun">/ˈnəʊtəbl/</span> <span class="meaning">(terkenal)</span></span>
+                <span class="word-item"><span class="number">1200.</span> <span class="word">Portable</span> <span class="pronoun">/ˈpɔːtəbl/</span> <span class="meaning">(portabel)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 29: Irama -SION/-GE (Desis lembut) - 1201-1225 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 29</div>
+            <div class="rhyme-sound">/ʒ/ - Desis Lembut (-GE/-SION)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1201.</span> <span class="word">Garage</span> <span class="pronoun">/ˈɡærɑːʒ/</span> <span class="meaning">(garasi)</span></span>
+                <span class="word-item"><span class="number">1202.</span> <span class="word">Massage</span> <span class="pronoun">/ˈmæsɑːʒ/</span> <span class="meaning">(pijat)</span></span>
+                <span class="word-item"><span class="number">1203.</span> <span class="word">Mirage</span> <span class="pronoun">/mɪˈrɑːʒ/</span> <span class="meaning">(fatamorgana)</span></span>
+                <span class="word-item"><span class="number">1204.</span> <span class="word">Beige</span> <span class="pronoun">/beɪʒ/</span> <span class="meaning">(krem)</span></span>
+                <span class="word-item"><span class="number">1205.</span> <span class="word">Genre</span> <span class="pronoun">/ˈʒɒnrə/</span> <span class="meaning">(genre)</span></span>
+                <span class="word-item"><span class="number">1206.</span> <span class="word">Vision</span> <span class="pronoun">/ˈvɪʒn/</span> <span class="meaning">(visi)</span></span>
+                <span class="word-item"><span class="number">1207.</span> <span class="word">Decision</span> <span class="pronoun">/dɪˈsɪʒn/</span> <span class="meaning">(keputusan)</span></span>
+                <span class="word-item"><span class="number">1208.</span> <span class="word">Occasion</span> <span class="pronoun">/əˈkeɪʒn/</span> <span class="meaning">(acara)</span></span>
+                <span class="word-item"><span class="number">1209.</span> <span class="word">Conclusion</span> <span class="pronoun">/kənˈkluːʒn/</span> <span class="meaning">(kesimpulan)</span></span>
+                <span class="word-item"><span class="number">1210.</span> <span class="word">Explosion</span> <span class="pronoun">/ɪkˈspləʊʒn/</span> <span class="meaning">(ledakan)</span></span>
+                <span class="word-item"><span class="number">1211.</span> <span class="word">Confusion</span> <span class="pronoun">/kənˈfjuːʒn/</span> <span class="meaning">(kebingungan)</span></span>
+                <span class="word-item"><span class="number">1212.</span> <span class="word">Illusion</span> <span class="pronoun">/ɪˈluːʒn/</span> <span class="meaning">(ilusi)</span></span>
+                <span class="word-item"><span class="number">1213.</span> <span class="word">Pleasure</span> <span class="pronoun">/ˈpleʒər/</span> <span class="meaning">(kesenangan)</span></span>
+                <span class="word-item"><span class="number">1214.</span> <span class="word">Measure</span> <span class="pronoun">/ˈmeʒər/</span> <span class="meaning">(mengukur)</span></span>
+                <span class="word-item"><span class="number">1215.</span> <span class="word">Treasure</span> <span class="pronoun">/ˈtreʒər/</span> <span class="meaning">(harta)</span></span>
+                <span class="word-item"><span class="number">1216.</span> <span class="word">Leisure</span> <span class="pronoun">/ˈleʒər/</span> <span class="meaning">(waktu santai)</span></span>
+                <span class="word-item"><span class="number">1217.</span> <span class="word">Usual</span> <span class="pronoun">/ˈjuːʒuəl/</span> <span class="meaning">(biasa)</span></span>
+                <span class="word-item"><span class="number">1218.</span> <span class="word">Casual</span> <span class="pronoun">/ˈkæʒuəl/</span> <span class="meaning">(santai)</span></span>
+                <span class="word-item"><span class="number">1219.</span> <span class="word">Visual</span> <span class="pronoun">/ˈvɪʒuəl/</span> <span class="meaning">(visual)</span></span>
+                <span class="word-item"><span class="number">1220.</span> <span class="word">Asia</span> <span class="pronoun">/ˈeɪʒə/</span> <span class="meaning">(Asia)</span></span>
+                <span class="word-item"><span class="number">1221.</span> <span class="word">Vision</span> <span class="pronoun">/ˈvɪʒn/</span> <span class="meaning">(penglihatan)</span></span>
+                <span class="word-item"><span class="number">1222.</span> <span class="word">Erosion</span> <span class="pronoun">/ɪˈrəʊʒn/</span> <span class="meaning">(erosi)</span></span>
+                <span class="word-item"><span class="number">1223.</span> <span class="word">Version</span> <span class="pronoun">/ˈvɜːʒn/</span> <span class="meaning">(versi)</span></span>
+                <span class="word-item"><span class="number">1224.</span> <span class="word">Collage</span> <span class="pronoun">/ˈkɒlɑːʒ/</span> <span class="meaning">(kolase)</span></span>
+                <span class="word-item"><span class="number">1225.</span> <span class="word">Prestige</span> <span class="pronoun">/preˈstiːʒ/</span> <span class="meaning">(prestise)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 30: Irama -ED Past Tense - 1226-1250 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 30</div>
+            <div class="rhyme-sound">/d/ /t/ /ɪd/ - Akhiran -ED (Lampau)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1226.</span> <span class="word">Played</span> <span class="pronoun">/pleɪd/</span> <span class="meaning">(bermain - lampau)</span></span>
+                <span class="word-item"><span class="number">1227.</span> <span class="word">Walked</span> <span class="pronoun">/wɔːkt/</span> <span class="meaning">(berjalan - lampau)</span></span>
+                <span class="word-item"><span class="number">1228.</span> <span class="word">Wanted</span> <span class="pronoun">/ˈwɒntɪd/</span> <span class="meaning">(ingin - lampau)</span></span>
+                <span class="word-item"><span class="number">1229.</span> <span class="word">Needed</span> <span class="pronoun">/ˈniːdɪd/</span> <span class="meaning">(butuh - lampau)</span></span>
+                <span class="word-item"><span class="number">1230.</span> <span class="word">Stopped</span> <span class="pronoun">/stɒpt/</span> <span class="meaning">(berhenti - lampau)</span></span>
+                <span class="word-item"><span class="number">1231.</span> <span class="word">Watched</span> <span class="pronoun">/wɒtʃt/</span> <span class="meaning">(menonton - lampau)</span></span>
+                <span class="word-item"><span class="number">1232.</span> <span class="word">Loved</span> <span class="pronoun">/lʌvd/</span> <span class="meaning">(cinta - lampau)</span></span>
+                <span class="word-item"><span class="number">1233.</span> <span class="word">Lived</span> <span class="pronoun">/lɪvd/</span> <span class="meaning">(tinggal - lampau)</span></span>
+                <span class="word-item"><span class="number">1234.</span> <span class="word">Worked</span> <span class="pronoun">/wɜːkt/</span> <span class="meaning">(bekerja - lampau)</span></span>
+                <span class="word-item"><span class="number">1235.</span> <span class="word">Helped</span> <span class="pronoun">/helpt/</span> <span class="meaning">(membantu - lampau)</span></span>
+                <span class="word-item"><span class="number">1236.</span> <span class="word">Started</span> <span class="pronoun">/ˈstɑːtɪd/</span> <span class="meaning">(mulai - lampau)</span></span>
+                <span class="word-item"><span class="number">1237.</span> <span class="word">Ended</span> <span class="pronoun">/ˈendɪd/</span> <span class="meaning">(akhir - lampau)</span></span>
+                <span class="word-item"><span class="number">1238.</span> <span class="word">Decided</span> <span class="pronoun">/dɪˈsaɪdɪd/</span> <span class="meaning">(memutuskan - lampau)</span></span>
+                <span class="word-item"><span class="number">1239.</span> <span class="word">Visited</span> <span class="pronoun">/ˈvɪzɪtɪd/</span> <span class="meaning">(mengunjungi - lampau)</span></span>
+                <span class="word-item"><span class="number">1240.</span> <span class="word">Painted</span> <span class="pronoun">/ˈpeɪntɪd/</span> <span class="meaning">(melukis - lampau)</span></span>
+                <span class="word-item"><span class="number">1241.</span> <span class="word">Asked</span> <span class="pronoun">/ɑːskt/</span> <span class="meaning">(bertanya - lampau)</span></span>
+                <span class="word-item"><span class="number">1242.</span> <span class="word">Talked</span> <span class="pronoun">/tɔːkt/</span> <span class="meaning">(berbicara - lampau)</span></span>
+                <span class="word-item"><span class="number">1243.</span> <span class="word">Cooked</span> <span class="pronoun">/kʊkt/</span> <span class="meaning">(memasak - lampau)</span></span>
+                <span class="word-item"><span class="number">1244.</span> <span class="word">Cleaned</span> <span class="pronoun">/kliːnd/</span> <span class="meaning">(membersihkan - lampau)</span></span>
+                <span class="word-item"><span class="number">1245.</span> <span class="word">Closed</span> <span class="pronoun">/kləʊzd/</span> <span class="meaning">(menutup - lampau)</span></span>
+                <span class="word-item"><span class="number">1246.</span> <span class="word">Opened</span> <span class="pronoun">/ˈəʊpənd/</span> <span class="meaning">(membuka - lampau)</span></span>
+                <span class="word-item"><span class="number">1247.</span> <span class="word">Pushed</span> <span class="pronoun">/pʊʃt/</span> <span class="meaning">(mendorong - lampau)</span></span>
+                <span class="word-item"><span class="number">1248.</span> <span class="word">Pulled</span> <span class="pronoun">/pʊld/</span> <span class="meaning">(menarik - lampau)</span></span>
+                <span class="word-item"><span class="number">1249.</span> <span class="word">Jumped</span> <span class="pronoun">/dʒʌmpt/</span> <span class="meaning">(melompat - lampau)</span></span>
+                <span class="word-item"><span class="number">1250.</span> <span class="word">Landed</span> <span class="pronoun">/ˈlændɪd/</span> <span class="meaning">(mendarat - lampau)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 31: Irama TH Bersuara vs Tak Bersuara - 1251-1275 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 31</div>
+            <div class="rhyme-sound">/θ/ vs /ð/ - TH Tak Bersuara vs Bersuara</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1251.</span> <span class="word">Think</span> <span class="pronoun">/θɪŋk/</span> <span class="meaning">(berpikir)</span></span>
+                <span class="word-item"><span class="number">1252.</span> <span class="word">Thick</span> <span class="pronoun">/θɪk/</span> <span class="meaning">(tebal)</span></span>
+                <span class="word-item"><span class="number">1253.</span> <span class="word">Thin</span> <span class="pronoun">/θɪn/</span> <span class="meaning">(tipis)</span></span>
+                <span class="word-item"><span class="number">1254.</span> <span class="word">Three</span> <span class="pronoun">/θriː/</span> <span class="meaning">(tiga)</span></span>
+                <span class="word-item"><span class="number">1255.</span> <span class="word">Throw</span> <span class="pronoun">/θrəʊ/</span> <span class="meaning">(melempar)</span></span>
+                <span class="word-item"><span class="number">1256.</span> <span class="word">Thumb</span> <span class="pronoun">/θʌm/</span> <span class="meaning">(jempol)</span></span>
+                <span class="word-item"><span class="number">1257.</span> <span class="word">Bath</span> <span class="pronoun">/bɑːθ/</span> <span class="meaning">(mandi)</span></span>
+                <span class="word-item"><span class="number">1258.</span> <span class="word">Path</span> <span class="pronoun">/pɑːθ/</span> <span class="meaning">(jalan setapak)</span></span>
+                <span class="word-item"><span class="number">1259.</span> <span class="word">Tooth</span> <span class="pronoun">/tuːθ/</span> <span class="meaning">(gigi)</span></span>
+                <span class="word-item"><span class="number">1260.</span> <span class="word">Health</span> <span class="pronoun">/helθ/</span> <span class="meaning">(kesehatan)</span></span>
+                <span class="word-item"><span class="number">1261.</span> <span class="word">This</span> <span class="pronoun">/ðɪs/</span> <span class="meaning">(ini)</span></span>
+                <span class="word-item"><span class="number">1262.</span> <span class="word">That</span> <span class="pronoun">/ðæt/</span> <span class="meaning">(itu)</span></span>
+                <span class="word-item"><span class="number">1263.</span> <span class="word">These</span> <span class="pronoun">/ðiːz/</span> <span class="meaning">(ini - jamak)</span></span>
+                <span class="word-item"><span class="number">1264.</span> <span class="word">Those</span> <span class="pronoun">/ðəʊz/</span> <span class="meaning">(itu - jamak)</span></span>
+                <span class="word-item"><span class="number">1265.</span> <span class="word">There</span> <span class="pronoun">/ðeə(r)/</span> <span class="meaning">(di sana)</span></span>
+                <span class="word-item"><span class="number">1266.</span> <span class="word">Their</span> <span class="pronoun">/ðeə(r)/</span> <span class="meaning">(milik mereka)</span></span>
+                <span class="word-item"><span class="number">1267.</span> <span class="word">Then</span> <span class="pronoun">/ðen/</span> <span class="meaning">(kemudian)</span></span>
+                <span class="word-item"><span class="number">1268.</span> <span class="word">Than</span> <span class="pronoun">/ðæn/</span> <span class="meaning">(daripada)</span></span>
+                <span class="word-item"><span class="number">1269.</span> <span class="word">Other</span> <span class="pronoun">/ˈʌðər/</span> <span class="meaning">(lainnya)</span></span>
+                <span class="word-item"><span class="number">1270.</span> <span class="word">Mother</span> <span class="pronoun">/ˈmʌðər/</span> <span class="meaning">(ibu)</span></span>
+                <span class="word-item"><span class="number">1271.</span> <span class="word">Father</span> <span class="pronoun">/ˈfɑːðər/</span> <span class="meaning">(ayah)</span></span>
+                <span class="word-item"><span class="number">1272.</span> <span class="word">Brother</span> <span class="pronoun">/ˈbrʌðər/</span> <span class="meaning">(saudara laki)</span></span>
+                <span class="word-item"><span class="number">1273.</span> <span class="word">Weather</span> <span class="pronoun">/ˈweðər/</span> <span class="meaning">(cuaca)</span></span>
+                <span class="word-item"><span class="number">1274.</span> <span class="word">Together</span> <span class="pronoun">/təˈɡeðər/</span> <span class="meaning">(bersama)</span></span>
+                <span class="word-item"><span class="number">1275.</span> <span class="word">Although</span> <span class="pronoun">/ɔːlˈðəʊ/</span> <span class="meaning">(meskipun)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 32: Irama Konsonan Ganda CH/J - 1276-1300 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 32</div>
+            <div class="rhyme-sound">/tʃ/ /dʒ/ - CH vs J</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1276.</span> <span class="word">Cheap</span> <span class="pronoun">/tʃiːp/</span> <span class="meaning">(murah)</span></span>
+                <span class="word-item"><span class="number">1277.</span> <span class="word">Cheese</span> <span class="pronoun">/tʃiːz/</span> <span class="meaning">(keju)</span></span>
+                <span class="word-item"><span class="number">1278.</span> <span class="word">Cherry</span> <span class="pronoun">/ˈtʃeri/</span> <span class="meaning">(ceri)</span></span>
+                <span class="word-item"><span class="number">1279.</span> <span class="word">Chicken</span> <span class="pronoun">/ˈtʃɪkɪn/</span> <span class="meaning">(ayam)</span></span>
+                <span class="word-item"><span class="number">1280.</span> <span class="word">Choice</span> <span class="pronoun">/tʃɔɪs/</span> <span class="meaning">(pilihan)</span></span>
+                <span class="word-item"><span class="number">1281.</span> <span class="word">Chair</span> <span class="pronoun">/tʃeə(r)/</span> <span class="meaning">(kursi)</span></span>
+                <span class="word-item"><span class="number">1282.</span> <span class="word">Church</span> <span class="pronoun">/tʃɜːtʃ/</span> <span class="meaning">(gereja)</span></span>
+                <span class="word-item"><span class="number">1283.</span> <span class="word">Chest</span> <span class="pronoun">/tʃest/</span> <span class="meaning">(dada/peti)</span></span>
+                <span class="word-item"><span class="number">1284.</span> <span class="word">Charge</span> <span class="pronoun">/tʃɑːdʒ/</span> <span class="meaning">(biaya)</span></span>
+                <span class="word-item"><span class="number">1285.</span> <span class="word">Jacket</span> <span class="pronoun">/ˈdʒækɪt/</span> <span class="meaning">(jaket)</span></span>
+                <span class="word-item"><span class="number">1286.</span> <span class="word">Jelly</span> <span class="pronoun">/ˈdʒeli/</span> <span class="meaning">(jeli)</span></span>
+                <span class="word-item"><span class="number">1287.</span> <span class="word">Jungle</span> <span class="pronoun">/ˈdʒʌŋɡl/</span> <span class="meaning">(hutan)</span></span>
+                <span class="word-item"><span class="number">1288.</span> <span class="word">Jealous</span> <span class="pronoun">/ˈdʒeləs/</span> <span class="meaning">(cemburu)</span></span>
+                <span class="word-item"><span class="number">1289.</span> <span class="word">Journey</span> <span class="pronoun">/ˈdʒɜːni/</span> <span class="meaning">(perjalanan)</span></span>
+                <span class="word-item"><span class="number">1290.</span> <span class="word">Judge</span> <span class="pronoun">/dʒʌdʒ/</span> <span class="meaning">(hakim)</span></span>
+                <span class="word-item"><span class="number">1291.</span> <span class="word">Gentle</span> <span class="pronoun">/ˈdʒentl/</span> <span class="meaning">(lembut)</span></span>
+                <span class="word-item"><span class="number">1292.</span> <span class="word">Giant</span> <span class="pronoun">/ˈdʒaɪənt/</span> <span class="meaning">(raksasa)</span></span>
+                <span class="word-item"><span class="number">1293.</span> <span class="word">Gym</span> <span class="pronoun">/dʒɪm/</span> <span class="meaning">(pusat kebugaran)</span></span>
+                <span class="word-item"><span class="number">1294.</span> <span class="word">Page</span> <span class="pronoun">/peɪdʒ/</span> <span class="meaning">(halaman)</span></span>
+                <span class="word-item"><span class="number">1295.</span> <span class="word">Stage</span> <span class="pronoun">/steɪdʒ/</span> <span class="meaning">(tahap/panggung)</span></span>
+                <span class="word-item"><span class="number">1296.</span> <span class="word">Bridge</span> <span class="pronoun">/brɪdʒ/</span> <span class="meaning">(jembatan)</span></span>
+                <span class="word-item"><span class="number">1297.</span> <span class="word">Edge</span> <span class="pronoun">/edʒ/</span> <span class="meaning">(tepi)</span></span>
+                <span class="word-item"><span class="number">1298.</span> <span class="word">Budget</span> <span class="pronoun">/ˈbʌdʒɪt/</span> <span class="meaning">(anggaran)</span></span>
+                <span class="word-item"><span class="number">1299.</span> <span class="word">Damage</span> <span class="pronoun">/ˈdæmɪdʒ/</span> <span class="meaning">(kerusakan)</span></span>
+                <span class="word-item"><span class="number">1300.</span> <span class="word">Manage</span> <span class="pronoun">/ˈmænɪdʒ/</span> <span class="meaning">(mengelola)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 33: Irama GR/GL Konsonan Klaster - 1301-1325 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 33</div>
+            <div class="rhyme-sound">/ɡr/ /ɡl/ - Klaster GR/GL</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1301.</span> <span class="word">Green</span> <span class="pronoun">/ɡriːn/</span> <span class="meaning">(hijau)</span></span>
+                <span class="word-item"><span class="number">1302.</span> <span class="word">Grass</span> <span class="pronoun">/ɡrɑːs/</span> <span class="meaning">(rumput)</span></span>
+                <span class="word-item"><span class="number">1303.</span> <span class="word">Great</span> <span class="pronoun">/ɡreɪt/</span> <span class="meaning">(hebat)</span></span>
+                <span class="word-item"><span class="number">1304.</span> <span class="word">Grow</span> <span class="pronoun">/ɡrəʊ/</span> <span class="meaning">(tumbuh)</span></span>
+                <span class="word-item"><span class="number">1305.</span> <span class="word">Group</span> <span class="pronoun">/ɡruːp/</span> <span class="meaning">(kelompok)</span></span>
+                <span class="word-item"><span class="number">1306.</span> <span class="word">Grand</span> <span class="pronoun">/ɡrænd/</span> <span class="meaning">(megah)</span></span>
+                <span class="word-item"><span class="number">1307.</span> <span class="word">Grant</span> <span class="pronoun">/ɡrɑːnt/</span> <span class="meaning">(hibah)</span></span>
+                <span class="word-item"><span class="number">1308.</span> <span class="word">Grain</span> <span class="pronoun">/ɡreɪn/</span> <span class="meaning">(biji-bijian)</span></span>
+                <span class="word-item"><span class="number">1309.</span> <span class="word">Grin</span> <span class="pronoun">/ɡrɪn/</span> <span class="meaning">(senyum lebar)</span></span>
+                <span class="word-item"><span class="number">1310.</span> <span class="word">Grip</span> <span class="pronoun">/ɡrɪp/</span> <span class="meaning">(pegangan)</span></span>
+                <span class="word-item"><span class="number">1311.</span> <span class="word">Glass</span> <span class="pronoun">/ɡlɑːs/</span> <span class="meaning">(gelas/kaca)</span></span>
+                <span class="word-item"><span class="number">1312.</span> <span class="word">Globe</span> <span class="pronoun">/ɡləʊb/</span> <span class="meaning">(bola dunia)</span></span>
+                <span class="word-item"><span class="number">1313.</span> <span class="word">Glow</span> <span class="pronoun">/ɡləʊ/</span> <span class="meaning">(bersinar)</span></span>
+                <span class="word-item"><span class="number">1314.</span> <span class="word">Glory</span> <span class="pronoun">/ˈɡlɔːri/</span> <span class="meaning">(kemuliaan)</span></span>
+                <span class="word-item"><span class="number">1315.</span> <span class="word">Glue</span> <span class="pronoun">/ɡluː/</span> <span class="meaning">(lem)</span></span>
+                <span class="word-item"><span class="number">1316.</span> <span class="word">Glad</span> <span class="pronoun">/ɡlæd/</span> <span class="meaning">(senang)</span></span>
+                <span class="word-item"><span class="number">1317.</span> <span class="word">Glance</span> <span class="pronoun">/ɡlɑːns/</span> <span class="meaning">(pandangan sekilas)</span></span>
+                <span class="word-item"><span class="number">1318.</span> <span class="word">Gloom</span> <span class="pronoun">/ɡluːm/</span> <span class="meaning">(suram)</span></span>
+                <span class="word-item"><span class="number">1319.</span> <span class="word">Globe</span> <span class="pronoun">/ɡləʊb/</span> <span class="meaning">(dunia)</span></span>
+                <span class="word-item"><span class="number">1320.</span> <span class="word">Agree</span> <span class="pronoun">/əˈɡriː/</span> <span class="meaning">(setuju)</span></span>
+                <span class="word-item"><span class="number">1321.</span> <span class="word">Degree</span> <span class="pronoun">/dɪˈɡriː/</span> <span class="meaning">(derajat)</span></span>
+                <span class="word-item"><span class="number">1322.</span> <span class="word">Gravity</span> <span class="pronoun">/ˈɡrævəti/</span> <span class="meaning">(gravitasi)</span></span>
+                <span class="word-item"><span class="number">1323.</span> <span class="word">Gradual</span> <span class="pronoun">/ˈɡrædʒuəl/</span> <span class="meaning">(bertahap)</span></span>
+                <span class="word-item"><span class="number">1324.</span> <span class="word">Granted</span> <span class="pronoun">/ˈɡrɑːntɪd/</span> <span class="meaning">(diberikan)</span></span>
+                <span class="word-item"><span class="number">1325.</span> <span class="word">Greedy</span> <span class="pronoun">/ˈɡriːdi/</span> <span class="meaning">(rakus)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 34: Irama Akhiran -NESS/-MENT - 1326-1350 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 34</div>
+            <div class="rhyme-sound">/nəs/ /mənt/ - Akhiran -NESS/-MENT</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1326.</span> <span class="word">Kindness</span> <span class="pronoun">/ˈkaɪndnəs/</span> <span class="meaning">(kebaikan)</span></span>
+                <span class="word-item"><span class="number">1327.</span> <span class="word">Happiness</span> <span class="pronoun">/ˈhæpinəs/</span> <span class="meaning">(kebahagiaan)</span></span>
+                <span class="word-item"><span class="number">1328.</span> <span class="word">Sadness</span> <span class="pronoun">/ˈsædnəs/</span> <span class="meaning">(kesedihan)</span></span>
+                <span class="word-item"><span class="number">1329.</span> <span class="word">Darkness</span> <span class="pronoun">/ˈdɑːknəs/</span> <span class="meaning">(kegelapan)</span></span>
+                <span class="word-item"><span class="number">1330.</span> <span class="word">Weakness</span> <span class="pronoun">/ˈwiːknəs/</span> <span class="meaning">(kelemahan)</span></span>
+                <span class="word-item"><span class="number">1331.</span> <span class="word">Sickness</span> <span class="pronoun">/ˈsɪknəs/</span> <span class="meaning">(penyakit)</span></span>
+                <span class="word-item"><span class="number">1332.</span> <span class="word">Awareness</span> <span class="pronoun">/əˈweənəs/</span> <span class="meaning">(kesadaran)</span></span>
+                <span class="word-item"><span class="number">1333.</span> <span class="word">Business</span> <span class="pronoun">/ˈbɪznəs/</span> <span class="meaning">(bisnis)</span></span>
+                <span class="word-item"><span class="number">1334.</span> <span class="word">Witness</span> <span class="pronoun">/ˈwɪtnəs/</span> <span class="meaning">(saksi)</span></span>
+                <span class="word-item"><span class="number">1335.</span> <span class="word">Fitness</span> <span class="pronoun">/ˈfɪtnəs/</span> <span class="meaning">(kebugaran)</span></span>
+                <span class="word-item"><span class="number">1336.</span> <span class="word">Moment</span> <span class="pronoun">/ˈməʊmənt/</span> <span class="meaning">(momen)</span></span>
+                <span class="word-item"><span class="number">1337.</span> <span class="word">Movement</span> <span class="pronoun">/ˈmuːvmənt/</span> <span class="meaning">(gerakan)</span></span>
+                <span class="word-item"><span class="number">1338.</span> <span class="word">Government</span> <span class="pronoun">/ˈɡʌvənmənt/</span> <span class="meaning">(pemerintah)</span></span>
+                <span class="word-item"><span class="number">1339.</span> <span class="word">Document</span> <span class="pronoun">/ˈdɒkjumənt/</span> <span class="meaning">(dokumen)</span></span>
+                <span class="word-item"><span class="number">1340.</span> <span class="word">Equipment</span> <span class="pronoun">/ɪˈkwɪpmənt/</span> <span class="meaning">(peralatan)</span></span>
+                <span class="word-item"><span class="number">1341.</span> <span class="word">Agreement</span> <span class="pronoun">/əˈɡriːmənt/</span> <span class="meaning">(persetujuan)</span></span>
+                <span class="word-item"><span class="number">1342.</span> <span class="word">Statement</span> <span class="pronoun">/ˈsteɪtmənt/</span> <span class="meaning">(pernyataan)</span></span>
+                <span class="word-item"><span class="number">1343.</span> <span class="word">Treatment</span> <span class="pronoun">/ˈtriːtmənt/</span> <span class="meaning">(perawatan)</span></span>
+                <span class="word-item"><span class="number">1344.</span> <span class="word">Argument</span> <span class="pronoun">/ˈɑːɡjumənt/</span> <span class="meaning">(argumen)</span></span>
+                <span class="word-item"><span class="number">1345.</span> <span class="word">Improvement</span> <span class="pronoun">/ɪmˈpruːvmənt/</span> <span class="meaning">(peningkatan)</span></span>
+                <span class="word-item"><span class="number">1346.</span> <span class="word">Apartment</span> <span class="pronoun">/əˈpɑːtmənt/</span> <span class="meaning">(apartemen)</span></span>
+                <span class="word-item"><span class="number">1347.</span> <span class="word">Management</span> <span class="pronoun">/ˈmænɪdʒmənt/</span> <span class="meaning">(manajemen)</span></span>
+                <span class="word-item"><span class="number">1348.</span> <span class="word">Environment</span> <span class="pronoun">/ɪnˈvaɪrənmənt/</span> <span class="meaning">(lingkungan)</span></span>
+                <span class="word-item"><span class="number">1349.</span> <span class="word">Department</span> <span class="pronoun">/dɪˈpɑːtmənt/</span> <span class="meaning">(departemen)</span></span>
+                <span class="word-item"><span class="number">1350.</span> <span class="word">Development</span> <span class="pronoun">/dɪˈveləpmənt/</span> <span class="meaning">(pengembangan)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 35: Irama PL/PR Klaster - 1351-1375 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 35</div>
+            <div class="rhyme-sound">/pl/ /pr/ - Klaster PL/PR</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1351.</span> <span class="word">Plan</span> <span class="pronoun">/plæn/</span> <span class="meaning">(rencana)</span></span>
+                <span class="word-item"><span class="number">1352.</span> <span class="word">Plant</span> <span class="pronoun">/plɑːnt/</span> <span class="meaning">(tanaman)</span></span>
+                <span class="word-item"><span class="number">1353.</span> <span class="word">Place</span> <span class="pronoun">/pleɪs/</span> <span class="meaning">(tempat)</span></span>
+                <span class="word-item"><span class="number">1354.</span> <span class="word">Plastic</span> <span class="pronoun">/ˈplæstɪk/</span> <span class="meaning">(plastik)</span></span>
+                <span class="word-item"><span class="number">1355.</span> <span class="word">Please</span> <span class="pronoun">/pliːz/</span> <span class="meaning">(tolong)</span></span>
+                <span class="word-item"><span class="number">1356.</span> <span class="word">Plenty</span> <span class="pronoun">/ˈplenti/</span> <span class="meaning">(banyak)</span></span>
+                <span class="word-item"><span class="number">1357.</span> <span class="word">Plug</span> <span class="pronoun">/plʌɡ/</span> <span class="meaning">(steker)</span></span>
+                <span class="word-item"><span class="number">1358.</span> <span class="word">Plus</span> <span class="pronoun">/plʌs/</span> <span class="meaning">(tambah)</span></span>
+                <span class="word-item"><span class="number">1359.</span> <span class="word">Plot</span> <span class="pronoun">/plɒt/</span> <span class="meaning">(alur)</span></span>
+                <span class="word-item"><span class="number">1360.</span> <span class="word">Player</span> <span class="pronoun">/ˈpleɪər/</span> <span class="meaning">(pemain)</span></span>
+                <span class="word-item"><span class="number">1361.</span> <span class="word">Price</span> <span class="pronoun">/praɪs/</span> <span class="meaning">(harga)</span></span>
+                <span class="word-item"><span class="number">1362.</span> <span class="word">Pride</span> <span class="pronoun">/praɪd/</span> <span class="meaning">(kebanggaan)</span></span>
+                <span class="word-item"><span class="number">1363.</span> <span class="word">Prize</span> <span class="pronoun">/praɪz/</span> <span class="meaning">(hadiah)</span></span>
+                <span class="word-item"><span class="number">1364.</span> <span class="word">Press</span> <span class="pronoun">/pres/</span> <span class="meaning">(menekan)</span></span>
+                <span class="word-item"><span class="number">1365.</span> <span class="word">Print</span> <span class="pronoun">/prɪnt/</span> <span class="meaning">(cetak)</span></span>
+                <span class="word-item"><span class="number">1366.</span> <span class="word">Proud</span> <span class="pronoun">/praʊd/</span> <span class="meaning">(bangga)</span></span>
+                <span class="word-item"><span class="number">1367.</span> <span class="word">Promise</span> <span class="pronoun">/ˈprɒmɪs/</span> <span class="meaning">(janji)</span></span>
+                <span class="word-item"><span class="number">1368.</span> <span class="word">Protect</span> <span class="pronoun">/prəˈtekt/</span> <span class="meaning">(melindungi)</span></span>
+                <span class="word-item"><span class="number">1369.</span> <span class="word">Practice</span> <span class="pronoun">/ˈpræktɪs/</span> <span class="meaning">(latihan)</span></span>
+                <span class="word-item"><span class="number">1370.</span> <span class="word">Project</span> <span class="pronoun">/ˈprɒdʒekt/</span> <span class="meaning">(proyek)</span></span>
+                <span class="word-item"><span class="number">1371.</span> <span class="word">Prefer</span> <span class="pronoun">/prɪˈfɜːr/</span> <span class="meaning">(lebih suka)</span></span>
+                <span class="word-item"><span class="number">1372.</span> <span class="word">Prepare</span> <span class="pronoun">/prɪˈpeər/</span> <span class="meaning">(menyiapkan)</span></span>
+                <span class="word-item"><span class="number">1373.</span> <span class="word">Present</span> <span class="pronoun">/ˈpreznt/</span> <span class="meaning">(hadiah/saat ini)</span></span>
+                <span class="word-item"><span class="number">1374.</span> <span class="word">Pretty</span> <span class="pronoun">/ˈprɪti/</span> <span class="meaning">(cantik)</span></span>
+                <span class="word-item"><span class="number">1375.</span> <span class="word">Probably</span> <span class="pronoun">/ˈprɒbəbli/</span> <span class="meaning">(mungkin)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 36: Irama ST/SP Klaster - 1376-1400 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 36</div>
+            <div class="rhyme-sound">/st/ /sp/ - Klaster ST/SP</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1376.</span> <span class="word">Stand</span> <span class="pronoun">/stænd/</span> <span class="meaning">(berdiri)</span></span>
+                <span class="word-item"><span class="number">1377.</span> <span class="word">Stay</span> <span class="pronoun">/steɪ/</span> <span class="meaning">(tinggal)</span></span>
+                <span class="word-item"><span class="number">1378.</span> <span class="word">Store</span> <span class="pronoun">/stɔːr/</span> <span class="meaning">(toko)</span></span>
+                <span class="word-item"><span class="number">1379.</span> <span class="word">Story</span> <span class="pronoun">/ˈstɔːri/</span> <span class="meaning">(cerita)</span></span>
+                <span class="word-item"><span class="number">1380.</span> <span class="word">Street</span> <span class="pronoun">/striːt/</span> <span class="meaning">(jalan)</span></span>
+                <span class="word-item"><span class="number">1381.</span> <span class="word">Strong</span> <span class="pronoun">/strɒŋ/</span> <span class="meaning">(kuat)</span></span>
+                <span class="word-item"><span class="number">1382.</span> <span class="word">Study</span> <span class="pronoun">/ˈstʌdi/</span> <span class="meaning">(belajar)</span></span>
+                <span class="word-item"><span class="number">1383.</span> <span class="word">Stuff</span> <span class="pronoun">/stʌf/</span> <span class="meaning">(barang)</span></span>
+                <span class="word-item"><span class="number">1384.</span> <span class="word">Style</span> <span class="pronoun">/staɪl/</span> <span class="meaning">(gaya)</span></span>
+                <span class="word-item"><span class="number">1385.</span> <span class="word">Steak</span> <span class="pronoun">/steɪk/</span> <span class="meaning">(steak)</span></span>
+                <span class="word-item"><span class="number">1386.</span> <span class="word">Space</span> <span class="pronoun">/speɪs/</span> <span class="meaning">(ruang)</span></span>
+                <span class="word-item"><span class="number">1387.</span> <span class="word">Speak</span> <span class="pronoun">/spiːk/</span> <span class="meaning">(berbicara)</span></span>
+                <span class="word-item"><span class="number">1388.</span> <span class="word">Special</span> <span class="pronoun">/ˈspeʃl/</span> <span class="meaning">(spesial)</span></span>
+                <span class="word-item"><span class="number">1389.</span> <span class="word">Spend</span> <span class="pronoun">/spend/</span> <span class="meaning">(menghabiskan)</span></span>
+                <span class="word-item"><span class="number">1390.</span> <span class="word">Spirit</span> <span class="pronoun">/ˈspɪrɪt/</span> <span class="meaning">(jiwa)</span></span>
+                <span class="word-item"><span class="number">1391.</span> <span class="word">Spring</span> <span class="pronoun">/sprɪŋ/</span> <span class="meaning">(musim semi)</span></span>
+                <span class="word-item"><span class="number">1392.</span> <span class="word">Square</span> <span class="pronoun">/skweə(r)/</span> <span class="meaning">(persegi)</span></span>
+                <span class="word-item"><span class="number">1393.</span> <span class="word">Stair</span> <span class="pronoun">/steə(r)/</span> <span class="meaning">(tangga)</span></span>
+                <span class="word-item"><span class="number">1394.</span> <span class="word">Steady</span> <span class="pronoun">/ˈstedi/</span> <span class="meaning">(stabil)</span></span>
+                <span class="word-item"><span class="number">1395.</span> <span class="word">Sticky</span> <span class="pronoun">/ˈstɪki/</span> <span class="meaning">(lengket)</span></span>
+                <span class="word-item"><span class="number">1396.</span> <span class="word">Sport</span> <span class="pronoun">/spɔːt/</span> <span class="meaning">(olahraga)</span></span>
+                <span class="word-item"><span class="number">1397.</span> <span class="word">Spot</span> <span class="pronoun">/spɒt/</span> <span class="meaning">(titik)</span></span>
+                <span class="word-item"><span class="number">1398.</span> <span class="word">Standard</span> <span class="pronoun">/ˈstændəd/</span> <span class="meaning">(standar)</span></span>
+                <span class="word-item"><span class="number">1399.</span> <span class="word">Statue</span> <span class="pronoun">/ˈstætʃuː/</span> <span class="meaning">(patung)</span></span>
+                <span class="word-item"><span class="number">1400.</span> <span class="word">Stomach</span> <span class="pronoun">/ˈstʌmək/</span> <span class="meaning">(perut)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 37: Irama WH Pertanyaan - 1401-1425 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 37</div>
+            <div class="rhyme-sound">/w/ /h/ - WH Kata Tanya</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1401.</span> <span class="word">What</span> <span class="pronoun">/wɒt/</span> <span class="meaning">(apa)</span></span>
+                <span class="word-item"><span class="number">1402.</span> <span class="word">When</span> <span class="pronoun">/wen/</span> <span class="meaning">(kapan)</span></span>
+                <span class="word-item"><span class="number">1403.</span> <span class="word">Where</span> <span class="pronoun">/weə(r)/</span> <span class="meaning">(di mana)</span></span>
+                <span class="word-item"><span class="number">1404.</span> <span class="word">Why</span> <span class="pronoun">/waɪ/</span> <span class="meaning">(mengapa)</span></span>
+                <span class="word-item"><span class="number">1405.</span> <span class="word">Which</span> <span class="pronoun">/wɪtʃ/</span> <span class="meaning">(yang mana)</span></span>
+                <span class="word-item"><span class="number">1406.</span> <span class="word">Who</span> <span class="pronoun">/huː/</span> <span class="meaning">(siapa)</span></span>
+                <span class="word-item"><span class="number">1407.</span> <span class="word">Whose</span> <span class="pronoun">/huːz/</span> <span class="meaning">(milik siapa)</span></span>
+                <span class="word-item"><span class="number">1408.</span> <span class="word">Whole</span> <span class="pronoun">/həʊl/</span> <span class="meaning">(seluruh)</span></span>
+                <span class="word-item"><span class="number">1409.</span> <span class="word">Wheel</span> <span class="pronoun">/wiːl/</span> <span class="meaning">(roda)</span></span>
+                <span class="word-item"><span class="number">1410.</span> <span class="word">While</span> <span class="pronoun">/waɪl/</span> <span class="meaning">(sementara)</span></span>
+                <span class="word-item"><span class="number">1411.</span> <span class="word">White</span> <span class="pronoun">/waɪt/</span> <span class="meaning">(putih)</span></span>
+                <span class="word-item"><span class="number">1412.</span> <span class="word">Whisper</span> <span class="pronoun">/ˈwɪspər/</span> <span class="meaning">(berbisik)</span></span>
+                <span class="word-item"><span class="number">1413.</span> <span class="word">Whistle</span> <span class="pronoun">/ˈwɪsl/</span> <span class="meaning">(siulan)</span></span>
+                <span class="word-item"><span class="number">1414.</span> <span class="word">Whether</span> <span class="pronoun">/ˈweðər/</span> <span class="meaning">(apakah)</span></span>
+                <span class="word-item"><span class="number">1415.</span> <span class="word">However</span> <span class="pronoun">/haʊˈevər/</span> <span class="meaning">(namun)</span></span>
+                <span class="word-item"><span class="number">1416.</span> <span class="word">Whenever</span> <span class="pronoun">/wenˈevər/</span> <span class="meaning">(kapan pun)</span></span>
+                <span class="word-item"><span class="number">1417.</span> <span class="word">Wherever</span> <span class="pronoun">/weərˈevər/</span> <span class="meaning">(di mana pun)</span></span>
+                <span class="word-item"><span class="number">1418.</span> <span class="word">Whatever</span> <span class="pronoun">/wɒtˈevər/</span> <span class="meaning">(apa pun)</span></span>
+                <span class="word-item"><span class="number">1419.</span> <span class="word">White House</span> <span class="pronoun">/ˈwaɪt haʊs/</span> <span class="meaning">(Gedung Putih)</span></span>
+                <span class="word-item"><span class="number">1420.</span> <span class="word">Wheat</span> <span class="pronoun">/wiːt/</span> <span class="meaning">(gandum)</span></span>
+                <span class="word-item"><span class="number">1421.</span> <span class="word">Whip</span> <span class="pronoun">/wɪp/</span> <span class="meaning">(cambuk)</span></span>
+                <span class="word-item"><span class="number">1422.</span> <span class="word">Why not</span> <span class="pronoun">/waɪ nɒt/</span> <span class="meaning">(mengapa tidak)</span></span>
+                <span class="word-item"><span class="number">1423.</span> <span class="word">Where's</span> <span class="pronoun">/weəz/</span> <span class="meaning">(di mana adalah)</span></span>
+                <span class="word-item"><span class="number">1424.</span> <span class="word">Whom</span> <span class="pronoun">/huːm/</span> <span class="meaning">(kepada siapa)</span></span>
+                <span class="word-item"><span class="number">1425.</span> <span class="word">Whack</span> <span class="pronoun">/wæk/</span> <span class="meaning">(memukul keras)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 38: Irama Hari & Bulan - 1426-1450 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 38</div>
+            <div class="rhyme-sound">Kosakata Waktu - Hari & Bulan</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1426.</span> <span class="word">Monday</span> <span class="pronoun">/ˈmʌndeɪ/</span> <span class="meaning">(Senin)</span></span>
+                <span class="word-item"><span class="number">1427.</span> <span class="word">Tuesday</span> <span class="pronoun">/ˈtjuːzdeɪ/</span> <span class="meaning">(Selasa)</span></span>
+                <span class="word-item"><span class="number">1428.</span> <span class="word">Wednesday</span> <span class="pronoun">/ˈwenzdeɪ/</span> <span class="meaning">(Rabu)</span></span>
+                <span class="word-item"><span class="number">1429.</span> <span class="word">Thursday</span> <span class="pronoun">/ˈθɜːzdeɪ/</span> <span class="meaning">(Kamis)</span></span>
+                <span class="word-item"><span class="number">1430.</span> <span class="word">Friday</span> <span class="pronoun">/ˈfraɪdeɪ/</span> <span class="meaning">(Jumat)</span></span>
+                <span class="word-item"><span class="number">1431.</span> <span class="word">Saturday</span> <span class="pronoun">/ˈsætədeɪ/</span> <span class="meaning">(Sabtu)</span></span>
+                <span class="word-item"><span class="number">1432.</span> <span class="word">Sunday</span> <span class="pronoun">/ˈsʌndeɪ/</span> <span class="meaning">(Minggu)</span></span>
+                <span class="word-item"><span class="number">1433.</span> <span class="word">January</span> <span class="pronoun">/ˈdʒænjuəri/</span> <span class="meaning">(Januari)</span></span>
+                <span class="word-item"><span class="number">1434.</span> <span class="word">February</span> <span class="pronoun">/ˈfebjuəri/</span> <span class="meaning">(Februari)</span></span>
+                <span class="word-item"><span class="number">1435.</span> <span class="word">March</span> <span class="pronoun">/mɑːtʃ/</span> <span class="meaning">(Maret)</span></span>
+                <span class="word-item"><span class="number">1436.</span> <span class="word">April</span> <span class="pronoun">/ˈeɪprəl/</span> <span class="meaning">(April)</span></span>
+                <span class="word-item"><span class="number">1437.</span> <span class="word">May</span> <span class="pronoun">/meɪ/</span> <span class="meaning">(Mei)</span></span>
+                <span class="word-item"><span class="number">1438.</span> <span class="word">June</span> <span class="pronoun">/dʒuːn/</span> <span class="meaning">(Juni)</span></span>
+                <span class="word-item"><span class="number">1439.</span> <span class="word">July</span> <span class="pronoun">/dʒuˈlaɪ/</span> <span class="meaning">(Juli)</span></span>
+                <span class="word-item"><span class="number">1440.</span> <span class="word">August</span> <span class="pronoun">/ˈɔːɡəst/</span> <span class="meaning">(Agustus)</span></span>
+                <span class="word-item"><span class="number">1441.</span> <span class="word">September</span> <span class="pronoun">/sepˈtembər/</span> <span class="meaning">(September)</span></span>
+                <span class="word-item"><span class="number">1442.</span> <span class="word">October</span> <span class="pronoun">/ɒkˈtəʊbər/</span> <span class="meaning">(Oktober)</span></span>
+                <span class="word-item"><span class="number">1443.</span> <span class="word">November</span> <span class="pronoun">/nəʊˈvembər/</span> <span class="meaning">(November)</span></span>
+                <span class="word-item"><span class="number">1444.</span> <span class="word">December</span> <span class="pronoun">/dɪˈsembər/</span> <span class="meaning">(Desember)</span></span>
+                <span class="word-item"><span class="number">1445.</span> <span class="word">Weekday</span> <span class="pronoun">/ˈwiːkdeɪ/</span> <span class="meaning">(hari kerja)</span></span>
+                <span class="word-item"><span class="number">1446.</span> <span class="word">Weekend</span> <span class="pronoun">/ˈwiːkend/</span> <span class="meaning">(akhir pekan)</span></span>
+                <span class="word-item"><span class="number">1447.</span> <span class="word">Yesterday</span> <span class="pronoun">/ˈjestədeɪ/</span> <span class="meaning">(kemarin)</span></span>
+                <span class="word-item"><span class="number">1448.</span> <span class="word">Tomorrow</span> <span class="pronoun">/təˈmɒrəʊ/</span> <span class="meaning">(besok)</span></span>
+                <span class="word-item"><span class="number">1449.</span> <span class="word">Calendar</span> <span class="pronoun">/ˈkælɪndər/</span> <span class="meaning">(kalender)</span></span>
+                <span class="word-item"><span class="number">1450.</span> <span class="word">Schedule</span> <span class="pronoun">/ˈʃedjuːl/</span> <span class="meaning">(jadwal)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 39: Irama Angka & Urutan - 1451-1475 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 39</div>
+            <div class="rhyme-sound">Kosakata Angka & Urutan</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1451.</span> <span class="word">Eleven</span> <span class="pronoun">/ɪˈlevn/</span> <span class="meaning">(sebelas)</span></span>
+                <span class="word-item"><span class="number">1452.</span> <span class="word">Twelve</span> <span class="pronoun">/twelv/</span> <span class="meaning">(dua belas)</span></span>
+                <span class="word-item"><span class="number">1453.</span> <span class="word">Thirteen</span> <span class="pronoun">/ˌθɜːˈtiːn/</span> <span class="meaning">(tiga belas)</span></span>
+                <span class="word-item"><span class="number">1454.</span> <span class="word">Twenty</span> <span class="pronoun">/ˈtwenti/</span> <span class="meaning">(dua puluh)</span></span>
+                <span class="word-item"><span class="number">1455.</span> <span class="word">Thirty</span> <span class="pronoun">/ˈθɜːti/</span> <span class="meaning">(tiga puluh)</span></span>
+                <span class="word-item"><span class="number">1456.</span> <span class="word">Forty</span> <span class="pronoun">/ˈfɔːti/</span> <span class="meaning">(empat puluh)</span></span>
+                <span class="word-item"><span class="number">1457.</span> <span class="word">Fifty</span> <span class="pronoun">/ˈfɪfti/</span> <span class="meaning">(lima puluh)</span></span>
+                <span class="word-item"><span class="number">1458.</span> <span class="word">Sixty</span> <span class="pronoun">/ˈsɪksti/</span> <span class="meaning">(enam puluh)</span></span>
+                <span class="word-item"><span class="number">1459.</span> <span class="word">Seventy</span> <span class="pronoun">/ˈsevnti/</span> <span class="meaning">(tujuh puluh)</span></span>
+                <span class="word-item"><span class="number">1460.</span> <span class="word">Eighty</span> <span class="pronoun">/ˈeɪti/</span> <span class="meaning">(delapan puluh)</span></span>
+                <span class="word-item"><span class="number">1461.</span> <span class="word">Ninety</span> <span class="pronoun">/ˈnaɪnti/</span> <span class="meaning">(sembilan puluh)</span></span>
+                <span class="word-item"><span class="number">1462.</span> <span class="word">Hundred</span> <span class="pronoun">/ˈhʌndrəd/</span> <span class="meaning">(seratus)</span></span>
+                <span class="word-item"><span class="number">1463.</span> <span class="word">Million</span> <span class="pronoun">/ˈmɪljən/</span> <span class="meaning">(satu juta)</span></span>
+                <span class="word-item"><span class="number">1464.</span> <span class="word">First</span> <span class="pronoun">/fɜːst/</span> <span class="meaning">(pertama)</span></span>
+                <span class="word-item"><span class="number">1465.</span> <span class="word">Second</span> <span class="pronoun">/ˈsekənd/</span> <span class="meaning">(kedua)</span></span>
+                <span class="word-item"><span class="number">1466.</span> <span class="word">Third</span> <span class="pronoun">/θɜːd/</span> <span class="meaning">(ketiga)</span></span>
+                <span class="word-item"><span class="number">1467.</span> <span class="word">Fifth</span> <span class="pronoun">/fɪfθ/</span> <span class="meaning">(kelima)</span></span>
+                <span class="word-item"><span class="number">1468.</span> <span class="word">Sixth</span> <span class="pronoun">/sɪksθ/</span> <span class="meaning">(keenam)</span></span>
+                <span class="word-item"><span class="number">1469.</span> <span class="word">Seventh</span> <span class="pronoun">/ˈsevnθ/</span> <span class="meaning">(ketujuh)</span></span>
+                <span class="word-item"><span class="number">1470.</span> <span class="word">Eighth</span> <span class="pronoun">/eɪtθ/</span> <span class="meaning">(kedelapan)</span></span>
+                <span class="word-item"><span class="number">1471.</span> <span class="word">Ninth</span> <span class="pronoun">/naɪnθ/</span> <span class="meaning">(kesembilan)</span></span>
+                <span class="word-item"><span class="number">1472.</span> <span class="word">Tenth</span> <span class="pronoun">/tenθ/</span> <span class="meaning">(kesepuluh)</span></span>
+                <span class="word-item"><span class="number">1473.</span> <span class="word">Dozen</span> <span class="pronoun">/ˈdʌzn/</span> <span class="meaning">(selusin)</span></span>
+                <span class="word-item"><span class="number">1474.</span> <span class="word">Half</span> <span class="pronoun">/hɑːf/</span> <span class="meaning">(setengah)</span></span>
+                <span class="word-item"><span class="number">1475.</span> <span class="word">Quarter</span> <span class="pronoun">/ˈkwɔːtər/</span> <span class="meaning">(seperempat)</span></span>
+            </div>
+        </div>
+
+        <!-- Kelompok 40: Irama Penutup - Frasa Sehari-hari - 1476-1500 -->
+        <div class="rhyme-card">
+            <div class="rhyme-title">🎵 Kelompok 40</div>
+            <div class="rhyme-sound">Frasa Sehari-hari (Penutup)</div>
+            <div class="word-list">
+                <span class="word-item"><span class="number">1476.</span> <span class="word">Excuse me</span> <span class="pronoun">/ɪkˈskjuːz miː/</span> <span class="meaning">(permisi)</span></span>
+                <span class="word-item"><span class="number">1477.</span> <span class="word">Welcome</span> <span class="pronoun">/ˈwelkəm/</span> <span class="meaning">(selamat datang)</span></span>
+                <span class="word-item"><span class="number">1478.</span> <span class="word">Sorry</span> <span class="pronoun">/ˈsɒri/</span> <span class="meaning">(maaf)</span></span>
+                <span class="word-item"><span class="number">1479.</span> <span class="word">Please</span> <span class="pronoun">/pliːz/</span> <span class="meaning">(tolong)</span></span>
+                <span class="word-item"><span class="number">1480.</span> <span class="word">Thanks</span> <span class="pronoun">/θæŋks/</span> <span class="meaning">(terima kasih)</span></span>
+                <span class="word-item"><span class="number">1481.</span> <span class="word">Congratulations</span> <span class="pronoun">/kənˌɡrætʃuˈleɪʃnz/</span> <span class="meaning">(selamat)</span></span>
+                <span class="word-item"><span class="number">1482.</span> <span class="word">Good luck</span> <span class="pronoun">/ɡʊd lʌk/</span> <span class="meaning">(semoga sukses)</span></span>
+                <span class="word-item"><span class="number">1483.</span> <span class="word">Take care</span> <span class="pronoun">/teɪk keər/</span> <span class="meaning">(hati-hati)</span></span>
+                <span class="word-item"><span class="number">1484.</span> <span class="word">No problem</span> <span class="pronoun">/nəʊ ˈprɒbləm/</span> <span class="meaning">(tidak masalah)</span></span>
+                <span class="word-item"><span class="number">1485.</span> <span class="word">Of course</span> <span class="pronoun">/əv kɔːs/</span> <span class="meaning">(tentu saja)</span></span>
+                <span class="word-item"><span class="number">1486.</span> <span class="word">By the way</span> <span class="pronoun">/baɪ ðə weɪ/</span> <span class="meaning">(ngomong-ngomong)</span></span>
+                <span class="word-item"><span class="number">1487.</span> <span class="word">In fact</span> <span class="pronoun">/ɪn fækt/</span> <span class="meaning">(sebenarnya)</span></span>
+                <span class="word-item"><span class="number">1488.</span> <span class="word">As soon as</span> <span class="pronoun">/æz suːn æz/</span> <span class="meaning">(segera setelah)</span></span>
+                <span class="word-item"><span class="number">1489.</span> <span class="word">At least</span> <span class="pronoun">/æt liːst/</span> <span class="meaning">(setidaknya)</span></span>
+                <span class="word-item"><span class="number">1490.</span> <span class="word">For example</span> <span class="pronoun">/fər ɪɡˈzɑːmpl/</span> <span class="meaning">(contohnya)</span></span>
+                <span class="word-item"><span class="number">1491.</span> <span class="word">In other words</span> <span class="pronoun">/ɪn ˈʌðər wɜːdz/</span> <span class="meaning">(dengan kata lain)</span></span>
+                <span class="word-item"><span class="number">1492.</span> <span class="word">On the other hand</span> <span class="pronoun">/ɒn ði ˈʌðər hænd/</span> <span class="meaning">(di sisi lain)</span></span>
+                <span class="word-item"><span class="number">1493.</span> <span class="word">As a result</span> <span class="pronoun">/æz ə rɪˈzʌlt/</span> <span class="meaning">(sebagai hasilnya)</span></span>
+                <span class="word-item"><span class="number">1494.</span> <span class="word">In addition</span> <span class="pronoun">/ɪn əˈdɪʃn/</span> <span class="meaning">(selain itu)</span></span>
+                <span class="word-item"><span class="number">1495.</span> <span class="word">Right away</span> <span class="pronoun">/raɪt əˈweɪ/</span> <span class="meaning">(segera)</span></span>
+                <span class="word-item"><span class="number">1496.</span> <span class="word">Once again</span> <span class="pronoun">/wʌns əˈɡen/</span> <span class="meaning">(sekali lagi)</span></span>
+                <span class="word-item"><span class="number">1497.</span> <span class="word">From now on</span> <span class="pronoun">/frəm naʊ ɒn/</span> <span class="meaning">(mulai sekarang)</span></span>
+                <span class="word-item"><span class="number">1498.</span> <span class="word">Little by little</span> <span class="pronoun">/ˈlɪtl baɪ ˈlɪtl/</span> <span class="meaning">(sedikit demi sedikit)</span></span>
+                <span class="word-item"><span class="number">1499.</span> <span class="word">Once in a while</span> <span class="pronoun">/wʌns ɪn ə waɪl/</span> <span class="meaning">(sesekali)</span></span>
+                <span class="word-item"><span class="number">1500.</span> <span class="word">Well done</span> <span class="pronoun">/wel dʌn/</span> <span class="meaning">(kerja bagus)</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tip-box">
+        💎 SELAMAT! KAMU TELAH MENCAPAI 1500 KATA! <br>
+        Latihan rutin 15 menit sehari akan membuat pengucapanmu LANCAR dan ALAMI. <br>
+        Fokus pada KESAMAAN BUNYI dan KLASTER KONSONAN — terus berlatih tanpa henti!
+    </div>
+
+    <div class="footer">
+        💎 TOTAL 1500 KATA • 20 KELOMPOK BARU • AERO BLUE EDITION 💎
+    </div>
+</div>
+
+<script>
+// ===== GSAP ANIMATIONS =====
+
+// Floating orbs animation
+gsap.to(".orb1", {
+    y: 40, x: 30, duration: 8, repeat: -1, yoyo: true, ease: "sine.inOut"
+});
+gsap.to(".orb2", {
+    y: -50, x: -20, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut"
+});
+gsap.to(".orb3", {
+    y: 30, x: -40, duration: 7, repeat: -1, yoyo: true, ease: "sine.inOut"
+});
+
+// Header entrance animation
+gsap.from("h1", {
+    opacity: 0,
+    y: -40,
+    duration: 1,
+    ease: "back.out(1.7)"
+});
+
+gsap.from(".subtitle, .rule-box, .stats", {
+    opacity: 0,
+    y: 20,
+    duration: 0.8,
+    stagger: 0.15,
+    delay: 0.3,
+    ease: "power2.out"
+});
+
+// Progress bar glow animation
+gsap.to(".progress-fill", {
+    backgroundPosition: "200% 0%",
+    duration: 3,
+    repeat: -1,
+    ease: "linear"
+});
+
+// Card entrance animation with ScrollTrigger-like reveal using IntersectionObserver
+const cards = document.querySelectorAll(".rhyme-card");
+
+cards.forEach((card, index) => {
+    gsap.set(card, { opacity: 0, y: 50, scale: 0.95 });
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            gsap.to(entry.target, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.7,
+                ease: "power3.out"
+            });
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+cards.forEach(card => observer.observe(card));
+
+// Word item entrance stagger animation (when card becomes visible)
+const wordObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            const items = entry.target.querySelectorAll(".word-item");
+            gsap.from(items, {
+                opacity: 0,
+                y: 10,
+                duration: 0.4,
+                stagger: 0.02,
+                ease: "power1.out",
+                delay: 0.1
+            });
+            wordObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".word-list").forEach(list => wordObserver.observe(list));
+
+// Click effect on word items with GSAP
+document.querySelectorAll('.word-item').forEach(item => {
+    item.addEventListener('click', function() {
+        gsap.fromTo(this,
+            { scale: 1 },
+            {
+                scale: 1.15,
+                duration: 0.15,
+                yoyo: true,
+                repeat: 1,
+                ease: "power1.inOut",
+                onComplete: () => {
+                    gsap.to(this, { scale: 1, duration: 0.1 });
+                }
+            }
+        );
+    });
+});
+
+// Tip box and footer entrance
+gsap.from(".tip-box", {
+    opacity: 0,
+    scale: 0.9,
+    duration: 0.8,
+    scrollTrigger: undefined,
+    delay: 0.5,
+    ease: "back.out(1.4)"
+});
+
+const footerObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            gsap.from(entry.target, {
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+            footerObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+footerObserver.observe(document.querySelector(".tip-box"));
+footerObserver.observe(document.querySelector(".footer"));
+
+// Title hover wobble
+const title = document.querySelector("h1");
+title.addEventListener("mouseenter", () => {
+    gsap.to(title, { rotate: 1, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" });
+});
+</script>
+
+</body>
+</html>
